@@ -1,0 +1,18 @@
+{
+  "name": "ZamQ Clinic",
+  "short_name": "ZamQ Clinic",
+  "description": "Clinic check-in and live queue updates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#0866ff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
