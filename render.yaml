@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: zamq-clinic-demo-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --prefix backend && npm --prefix backend run build
+    startCommand: npm --prefix backend start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PAYMENT_MODE
+        value: simulated
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PATIENT_IDENTITY_SECRET
+        generateValue: true
+      - key: WEBHOOK_SIGNING_SECRET
+        generateValue: true

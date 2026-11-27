@@ -186,7 +186,8 @@ button:disabled { cursor: not-allowed; }
 .stream-pill.is-live .stream-pill__dot { background: var(--green); }
 .network-status.is-offline .network-status__dot { background: #e04f5f; }
 
-.offline-banner {
+.offline-banner,
+.demo-banner {
   padding: 10px 20px;
   background: #fff4e5;
   color: #754c00;
@@ -423,7 +424,8 @@ button:disabled { cursor: not-allowed; }
 .site-footer span { margin: 0 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
-:root[data-theme="dark"] .offline-banner { background: #493719; color: #ffe0a6; }
+:root[data-theme="dark"] .offline-banner,
+:root[data-theme="dark"] .demo-banner { background: #493719; color: #ffe0a6; }
 :root[data-theme="dark"] .inline-notice { color: #f0ce7d; }
 :root[data-theme="dark"] .form-error { background: #46252a; color: #ffabb4; }
 :root[data-theme="dark"] .payment-pending { border-color: #344967; background: #202b3a; }

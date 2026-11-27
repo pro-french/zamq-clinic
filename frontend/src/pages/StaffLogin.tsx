@@ -9,6 +9,7 @@ interface StaffLoginProps {
 export default function StaffLogin({ online, onAuthenticated }: StaffLoginProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const demoMode = import.meta.env.VITE_DEMO_MODE === "true";
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,7 +45,7 @@ export default function StaffLogin({ online, onAuthenticated }: StaffLoginProps)
             autoComplete="username"
             autoCapitalize="characters"
             spellCheck={false}
-            placeholder="2026D0001"
+            placeholder={demoMode ? "2026D9001" : "2026D0001"}
             minLength={9}
             maxLength={9}
             required
@@ -67,9 +68,21 @@ export default function StaffLogin({ online, onAuthenticated }: StaffLoginProps)
       </form>
       {!online && <p className="inline-notice" role="status">Connect to the clinic network to sign in.</p>}
       {error && <p className="form-error" role="alert">{error}</p>}
+      {demoMode && (
+        <div className="auth-note">
+          <strong>Portfolio demo login</strong>
+          <p>Staff ID: <code>2026D9001</code></p>
+          <p>Password: <code>ZamqClinicDemo2026!</code></p>
+          <p>This shared doctor account uses synthetic data only.</p>
+        </div>
+      )}
       <div className="auth-note">
-        <strong>Staff IDs are issued by clinic administration.</strong>
-        <p>Only active, invited clinic staff can access the queue. Contact your administrator if you need an account or a password reset.</p>
+        <strong>{demoMode ? "Shared portfolio demo account." : "Staff IDs are issued by clinic administration."}</strong>
+        <p>
+          {demoMode
+            ? "You can change the synthetic demo queue. Do not enter real patient or staff information."
+            : "Only active, invited clinic staff can access the queue. Contact your administrator if you need an account or a password reset."}
+        </p>
       </div>
     </section>
   );

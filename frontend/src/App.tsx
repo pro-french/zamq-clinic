@@ -19,6 +19,7 @@ function getInitialTheme(): Theme {
 }
 
 export default function App() {
+  const demoMode = import.meta.env.VITE_DEMO_MODE === "true";
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [view, setView] = useState<View>(() =>
@@ -148,6 +149,11 @@ export default function App() {
         {!online && (
           <div className="offline-banner" role="status">
             You're offline. The app shell is available, but sign-in, check-in, and live queue updates need a connection.
+          </div>
+        )}
+        {demoMode && (
+          <div className="demo-banner" role="note">
+            Portfolio demo only. Use synthetic information; do not enter real patient or staff data.
           </div>
         )}
       </header>

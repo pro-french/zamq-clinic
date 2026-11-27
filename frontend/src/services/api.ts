@@ -87,7 +87,8 @@ export interface PaymentVerification {
   ticket?: { ticketId: string };
 }
 
-export const apiBaseUrl = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
+export const apiBaseUrl = import.meta.env.VITE_API_URL
+  ?? (import.meta.env.DEV ? "http://localhost:4000/api" : "/api");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${apiBaseUrl}${path}`, {
