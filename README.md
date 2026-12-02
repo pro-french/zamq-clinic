@@ -2,6 +2,10 @@
 
 ZamQ Clinic is a portfolio demonstration. Its hosted version uses synthetic records, simulated payments, and a shared public demo login. Do not enter real patient or staff information.
 
+## Live demo
+
+[Open ZamQ Clinic](https://zamq-clinic.vercel.app). Demo sign-in details and the free-tier wake-up note are below.
+
 ## Deploy the demo
 
 The deployment uses Vercel for the Vite frontend, Render's free web service for the API and its embedded payment-reconciliation worker, Neon for PostgreSQL, and Upstash for Redis.
@@ -61,6 +65,6 @@ This shared account has the `DOCTOR` role, not administrator access. The seeded 
 
 ### Free-tier behavior
 
-Render's free web service can sleep when idle, so the first request may take about a minute to wake it. The API and worker both pause while it sleeps. This is acceptable for a portfolio demo with simulated payments, but not for a clinic or other production use. Neon and Upstash also apply their own free-tier limits; monitor their dashboards.
+Render's free web service can sleep when idle, so the first request may take about 50 seconds to wake it. The API and worker both pause while it sleeps. This is acceptable for a portfolio demo with simulated payments, but not for a clinic or other production use. Neon and Upstash also apply their own free-tier limits; monitor their dashboards.
 
 For local development, configure `backend/.env` and `frontend/.env` using the respective `.env.example` files.
